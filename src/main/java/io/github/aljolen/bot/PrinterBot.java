@@ -4,6 +4,7 @@ import static org.telegram.abilitybots.api.objects.Locality.USER;
 import static org.telegram.abilitybots.api.objects.Privacy.PUBLIC;
 import static org.telegram.abilitybots.api.util.AbilityUtils.getChatId;
 
+import java.io.IOException;
 import java.io.InputStream;
 import org.telegram.abilitybots.api.bot.AbilityBot;
 import org.telegram.abilitybots.api.objects.Ability;
@@ -18,9 +19,13 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 public class PrinterBot extends AbilityBot {
 
     private final long creator;
+    private final PrinterServiceClient client;
 
-    public PrinterBot(String botToken, String botUsername, long creator) {
+    public PrinterBot(
+            PrinterServiceClient client,
+            String botToken, String botUsername, long creator) {
         super(botToken, botUsername, new BareboneToggle());
+        this.client = client;
         this.creator = creator;
     }
 
@@ -47,8 +52,10 @@ public class PrinterBot extends AbilityBot {
         );
     }
 
-    private void printDocument(Update upd){
+    private void printDocument(Update upd) throws IOException {
         InputStream stream = getDocumentInputStream(upd);
+        client.createJob(stream);
+        stream.close();
     }
 
     private InputStream getDocumentInputStream(Update upd) {
