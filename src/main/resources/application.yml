@@ -1,0 +1,5 @@
+spring.application.name: printer-bot
+bot:
+  creator: 10
+  token: "token"
+  username: "brother_bot_bot"

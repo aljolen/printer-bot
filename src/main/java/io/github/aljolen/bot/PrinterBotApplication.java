@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class PrinterTgApplication {
+public class PrinterBotApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(PrinterTgApplication.class, args);
+        SpringApplication.run(PrinterBotApplication.class, args);
     }
 
 }
