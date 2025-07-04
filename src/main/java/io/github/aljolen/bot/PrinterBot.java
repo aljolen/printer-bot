@@ -4,11 +4,16 @@ import static org.telegram.abilitybots.api.objects.Locality.USER;
 import static org.telegram.abilitybots.api.objects.Privacy.PUBLIC;
 import static org.telegram.abilitybots.api.util.AbilityUtils.getChatId;
 
+import java.io.InputStream;
 import org.telegram.abilitybots.api.bot.AbilityBot;
 import org.telegram.abilitybots.api.objects.Ability;
 import org.telegram.abilitybots.api.objects.Reply;
 import org.telegram.abilitybots.api.toggle.BareboneToggle;
+import org.telegram.telegrambots.meta.api.methods.GetFile;
+import org.telegram.telegrambots.meta.api.objects.Document;
+import org.telegram.telegrambots.meta.api.objects.File;
 import org.telegram.telegrambots.meta.api.objects.Update;
+import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
 public class PrinterBot extends AbilityBot {
 
@@ -37,14 +42,29 @@ public class PrinterBot extends AbilityBot {
 
     public Reply replyOnDocument(){
         return Reply.of(
-                (bot, upd) -> printDocument(upd),
+                (bot, upd) -> getDocumentInputStream(upd),
                 upd -> upd.hasMessage() && upd.getMessage().hasDocument()
         );
     }
 
-    private void printDocument(Update upd) {
+    private void printDocument(Update upd){
+        InputStream stream = getDocumentInputStream(upd);
+    }
 
-    };
+    private InputStream getDocumentInputStream(Update upd) {
+        Document document = upd.getMessage().getDocument();
+        GetFile getFileRequest = GetFile
+                .builder()
+                .fileId(document.getFileId())
+                .build();
+
+        try {
+            File filePath = execute(getFileRequest);
+            return downloadFileAsStream(filePath);
+        } catch (TelegramApiException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 
     @Override
