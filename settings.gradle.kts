@@ -1,1 +1,1 @@
-rootProject.name = "printer-tg"
+rootProject.name = "printer-bot"
