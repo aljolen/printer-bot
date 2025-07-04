@@ -6,13 +6,7 @@ plugins {
 
 group = "io.github.aljolen"
 version = "1.0"
-description = "printer-tg"
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
-    }
-}
+description = "printer-bot"
 
 repositories {
     mavenCentral()
@@ -24,6 +18,6 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-tasks.withType<Test> {
+tasks.test {
     useJUnitPlatform()
 }
