@@ -3,3 +3,4 @@ bot:
   creator: 10
   token: "token"
   username: "brother_bot_bot"
+  printer-service-host: "http://localhost"
