@@ -21,7 +21,7 @@ public class PrinterServiceClient {
     public void createJob(InputStream document){
         try {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(new URI(host+"/printers/pdf/jobs"))
+                    .uri(new URI(host+"/printers/pdf/jobs?copies=1&name=doc"))
                     .POST(HttpRequest.BodyPublishers.ofInputStream(() -> document))
                     .build();
 
