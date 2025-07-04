@@ -47,15 +47,19 @@ public class PrinterBot extends AbilityBot {
 
     public Reply replyOnDocument(){
         return Reply.of(
-                (bot, upd) -> getDocumentInputStream(upd),
+                (bot, upd) -> printDocument(upd),
                 upd -> upd.hasMessage() && upd.getMessage().hasDocument()
         );
     }
 
-    private void printDocument(Update upd) throws IOException {
+    private void printDocument(Update upd) {
         InputStream stream = getDocumentInputStream(upd);
         client.createJob(stream);
-        stream.close();
+        try {
+            stream.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private InputStream getDocumentInputStream(Update upd) {
